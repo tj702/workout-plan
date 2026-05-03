@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Workout">
+<title>Hypertrophy Workout Plan</title>
+<style>
+:root {
+  --accent:#1D9E75;--accent-light:#E1F5EE;--accent-mid:#0F6E56;
+  --orange:#BA7517;--orange-light:#FAEEDA;--orange-border:#FAC775;
+  --blue:#185FA5;--blue-light:#E6F1FB;--blue-border:#B5D4F4;
+  --red:#A32D2D;--red-light:#FCEBEB;
+  --bg:#ffffff;--bg2:#f5f5f3;--bg3:#eeede8;
+  --text:#1a1a18;--text2:#5f5e5a;--text3:#888780;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.18);
+  --radius:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1a1a18;--bg2:#242422;--bg3:#2c2c2a;
+    --text:#f0efe8;--text2:#b4b2a9;--text3:#888780;
+    --border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.2);
+    --accent-light:#063d2c;--accent-mid:#5DCAA5;
+    --orange-light:#2d1e04;--orange:#EF9F27;--orange-border:#633806;
+    --blue-light:#042c53;--blue:#85B7EB;--blue-border:#0C447C;
+    --red-light:#2d0a0a;--red:#F09595;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;font-size:16px;}
+.app-header{background:var(--bg);border-bottom:0.5px solid var(--border);padding:16px 20px 12px;position:sticky;top:0;z-index:100;}
+.app-header h1{font-size:18px;font-weight:600;}
+.app-header p{font-size:12px;color:var(--text3);margin-top:2px;}
+.container{max-width:680px;margin:0 auto;padding:16px;}
+.science-bar{background:var(--bg);border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:16px;border:0.5px solid var(--border);}
+.science-bar h3{font-size:13px;font-weight:600;margin-bottom:10px;}
+.science-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.s-pill{font-size:11px;padding:3px 9px;border-radius:999px;border:0.5px solid var(--border2);color:var(--text2);background:var(--bg2);}
+.split-tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.split-tabs::-webkit-scrollbar{display:none;}
+.tab-btn{padding:8px 14px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg);color:var(--text2);cursor:pointer;font-size:12px;font-weight:500;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:all 0.15s;font-family:inherit;}
+.tab-btn.active{background:var(--accent);color:white;border-color:var(--accent);}
+.split-view{display:none;}
+.split-view.active{display:block;}
+.split-header{background:var(--bg);border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:14px;border:0.5px solid var(--border);}
+.split-header h2{font-size:16px;font-weight:600;margin-bottom:4px;}
+.split-header p{font-size:13px;color:var(--text2);line-height:1.5;}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:16px;}
+.day-pill{padding:10px 8px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--bg);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;transition:all 0.15s;}
+.day-pill.active{border-color:var(--accent);background:var(--accent-light);}
+.day-pill .day-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;}
+.day-pill .day-name{font-size:12px;font-weight:600;color:var(--text);margin-top:3px;}
+.day-pill.active .day-name{color:var(--accent-mid);}
+.day-view{display:none;}
+.day-view.active{display:block;}
+.floor-section{margin-bottom:14px;}
+.floor-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:var(--radius);font-size:11px;font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;}
+.floor-badge.bottom{background:var(--blue-light);color:var(--blue);border:0.5px solid var(--blue-border);}
+.floor-badge.top{background:var(--orange-light);color:var(--orange);border:0.5px solid var(--orange-border);}
+.floor-badge.warmup{background:var(--red-light);color:var(--red);border:0.5px solid #F7C1C1;}
+.cardio-card{background:var(--bg);border-radius:var(--radius);padding:10px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;border:0.5px solid var(--border);}
+.c-title{font-size:14px;font-weight:500;}
+.c-sub{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.4;}
+.exercise-card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:8px;overflow:hidden;}
+.exercise-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;gap:10px;-webkit-tap-highlight-color:transparent;}
+.exercise-header:active{background:var(--bg2);}
+.ex-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.ex-num{width:26px;height:26px;border-radius:50%;background:var(--accent-light);color:var(--accent-mid);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ex-name{font-size:14px;font-weight:600;color:var(--text);line-height:1.3;}
+.ex-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;border:0.5px solid var(--border);color:var(--text3);background:var(--bg2);}
+.ex-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
+.meta-pill{font-size:11px;padding:3px 8px;border-radius:var(--radius);background:var(--bg2);color:var(--text2);white-space:nowrap;}
+.meta-pill.sets{background:var(--accent-light);color:var(--accent-mid);}
+.chevron{font-size:10px;color:var(--text3);transition:transform 0.2s;margin-top:2px;}
+.chevron.open{transform:rotate(180deg);}
+.exercise-detail{display:none;padding:0 14px 14px;border-top:0.5px solid var(--border);}
+.exercise-detail.open{display:block;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.detail-box{background:var(--bg2);border-radius:var(--radius);padding:10px 12px;}
+.detail-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;font-weight:600;}
+.detail-value{font-size:13px;color:var(--text);line-height:1.5;}
+.weight-row{display:flex;align-items:center;gap:8px;}
+.weight-input{font-size:14px;font-weight:600;color:var(--accent-mid);background:transparent;border:none;border-bottom:1.5px solid var(--accent);outline:none;width:100px;padding:2px 4px;font-family:inherit;}
+.weight-input:focus{background:var(--accent-light);border-radius:4px 4px 0 0;}
+.weight-saved{font-size:11px;color:var(--accent);opacity:0;transition:opacity 0.4s;}
+.weight-saved.show{opacity:1;}
+.tip-box{margin-top:10px;padding:10px 12px;background:var(--accent-light);border-radius:var(--radius);border-left:3px solid var(--accent);}
+.tip-label{font-size:10px;font-weight:600;color:var(--accent-mid);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
+.tip-text{font-size:13px;color:var(--text);line-height:1.5;}
+.wait-box{margin-top:8px;padding:10px 12px;background:var(--orange-light);border-radius:var(--radius);border-left:3px solid var(--orange);}
+.wait-label{font-size:10px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
+.wait-text{font-size:13px;color:var(--text);line-height:1.5;}
+.bottom-spacer{height:40px;}
+
+/* ── Add Exercise ── */
+.add-ex-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:var(--radius-lg);border:1.5px dashed var(--border2);background:transparent;color:var(--text3);cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;margin-top:4px;margin-bottom:16px;transition:all 0.15s;}
+.add-ex-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light);}
+.add-ex-btn .plus{font-size:18px;line-height:1;}
+
+/* overlay */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;}
+@media(min-width:520px){.modal-overlay.open{align-items:center;}}
+.modal{background:var(--bg);border-radius:var(--radius-lg) var(--radius-lg) 0 0;width:100%;max-width:540px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;}
+@media(min-width:520px){.modal{border-radius:var(--radius-lg);}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0;}
+.modal-header h3{font-size:15px;font-weight:600;}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text3);line-height:1;padding:4px;font-family:inherit;}
+.modal-tabs{display:flex;gap:0;padding:12px 18px 0;border-bottom:0.5px solid var(--border);}
+.modal-tab{padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit;transition:all 0.15s;}
+.modal-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.modal-body{padding:16px 18px;overflow-y:auto;flex:1;}
+
+/* new exercise form */
+.form-row{margin-bottom:12px;}
+.form-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px;display:block;}
+.form-input{width:100%;padding:9px 11px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);font-size:13px;font-family:inherit;outline:none;}
+.form-input:focus{border-color:var(--accent);background:var(--accent-light);}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-select{width:100%;padding:9px 11px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);font-size:13px;font-family:inherit;outline:none;cursor:pointer;}
+.form-select:focus{border-color:var(--accent);}
+.modal-save-btn{width:100%;padding:12px;border-radius:var(--radius);background:var(--accent);color:white;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:4px;transition:opacity 0.15s;}
+.modal-save-btn:hover{opacity:0.88;}
+
+/* copy-from browser */
+.copy-filter-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.copy-select{flex:1;min-width:120px;padding:8px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);font-size:12px;font-family:inherit;outline:none;}
+.copy-ex-list{display:flex;flex-direction:column;gap:6px;}
+.copy-ex-item{background:var(--bg2);border-radius:var(--radius);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0.5px solid var(--border);}
+.copy-ex-item .cei-name{font-size:13px;font-weight:500;color:var(--text);}
+.copy-ex-item .cei-meta{font-size:11px;color:var(--text3);margin-top:2px;}
+.copy-btn{padding:5px 12px;border-radius:var(--radius);background:var(--accent-light);color:var(--accent-mid);border:0.5px solid var(--accent);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;}
+.copy-btn:hover{background:var(--accent);color:white;}
+
+/* custom exercise card extras */
+.ex-card-custom{border-left:3px solid var(--accent);}
+.ex-delete-btn{padding:4px 10px;border-radius:var(--radius);background:var(--red-light);color:var(--red);border:0.5px solid #F7C1C1;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:10px;}
+.ex-delete-btn:hover{background:var(--red);color:white;}
+</style>
+</head>
+<body>
+<div class="app-header">
+  <h1>Hypertrophy Workout Plan</h1>
+  <p>5 days/week &middot; 3 split options &middot; tap exercise to expand &middot; weights auto-save</p>
+</div>
+<div class="container">
+  <div class="science-bar">
+    <h3>Hypertrophy principles applied to all plans</h3>
+    <div class="science-pills">
+      <span class="s-pill">10–20 sets/muscle/week</span>
+      <span class="s-pill">6–12 rep sweet spot</span>
+      <span class="s-pill">60–90s rest</span>
+      <span class="s-pill">2 RIR (reps in reserve)</span>
+      <span class="s-pill">Compound lifts first</span>
+      <span class="s-pill">Progressive overload weekly</span>
+      <span class="s-pill">HIIT cardio for fat loss</span>
+      <span class="s-pill">Mind-muscle connection</span>
+    </div>
+  </div>
+  <div class="split-tabs">
+    <button class="tab-btn active" onclick="showSplit(0)">Split 1 — PPL</button>
+    <button class="tab-btn" onclick="showSplit(1)">Split 2 — Upper / Lower</button>
+    <button class="tab-btn" onclick="showSplit(2)">Split 3 — Classic Bro</button>
+  </div>
+  <div id="split-0" class="split-view active"></div>
+  <div id="split-1" class="split-view"></div>
+  <div id="split-2" class="split-view"></div>
+  <div class="bottom-spacer"></div>
+</div>
+<script>
+// FLOOR NOTES:
+//   bottom = 1 bench, kettlebells, DBs 30 lb and under
+//   top    = 5 benches, full DB rack (20 lb+), all machines
+//
+// MUSCLE INTERLEAVING: no two consecutive exercises share the same primary muscle group
+// REMOVED: spider curls, romanian deadlifts, russian twists, high pull, 1-arm cable row
+// Replaced with: seated incline curl, leg press variations, cable crunch, face pulls/reverse fly, seated rows
+
+const SPLITS=[
+// ═══════════════════════════════════════════════════
+// SPLIT 1 — PUSH / PULL / LEGS
+// ═══════════════════════════════════════════════════
+{
+  name:"Push / Pull / Legs",
+  desc:"5 days: Push · Pull · Legs · Push · Pull. Chest/shoulders/triceps and back/biceps each hit twice per week — optimal frequency for hypertrophy. Legs once. Best for upper-body focus.",
+  days:[
+    {label:"Day 1",name:"Push A",exercises:[
+      {num:1,name:"Bench press (barbell)",tags:["chest","triceps"],sets:"5 sets",reps:"5–6 reps",rest:"90s",dw:"105 lb",floor:"bottom",
+       tip:"Pause 1s at the bottom to kill stretch reflex and force true muscle work. Drive through your heels, slight arch, bar to lower chest.",
+       wait:"Close-grip push-ups or push-ups with feet elevated on the bench."},
+      {num:2,name:"Shoulder press machine",tags:["shoulders"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"70 lb",floor:"top",
+       tip:"Control the eccentric — 3 full seconds down. Avoid touching shoulders at the bottom to keep constant time under tension.",
+       wait:"Dumbbell lateral raises standing."},
+      {num:3,name:"Incline dumbbell press",tags:["upper chest"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"50 lb each",floor:"top",
+       tip:"Set bench at 30°, not 45°. Higher incline shifts load to the front delt. Keep elbows at 75° to protect the shoulder joint.",
+       wait:"Incline push-ups on a bench."},
+      {num:4,name:"Skull crushers (EZ bar)",tags:["triceps"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"40 lb",floor:"top",
+       tip:"Elbows pointing straight at the ceiling — not flaring. The long head is fully stretched here, the #1 trigger for tricep hypertrophy.",
+       wait:"Diamond push-ups on a mat."},
+      {num:5,name:"Cable pec fly",tags:["chest"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"60 lb",floor:"top",
+       tip:"'Hug a tree' arc — squeeze both handles together at peak and hold 1s. Cables keep tension where dumbbells go slack at the top.",
+       wait:"Resistance band fly or push-ups with hands on dumbbells."},
+      {num:6,name:"Tricep press machine",tags:["triceps"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"135 lb",floor:"top",
+       tip:"Elbows pinned close to your sides — flaring transfers tension to the chest. Squeeze hard at full extension for 1 second.",
+       wait:"Overhead dumbbell tricep extension or cable pushdown."},
+    ]},
+    {label:"Day 2",name:"Pull A",exercises:[
+      {num:1,name:"Wide grip pull-ups (weighted)",tags:["lats"],sets:"3 sets",reps:"10 reps",rest:"90s",dw:"+35 lb",floor:"top",
+       tip:"Dead hang at the bottom every rep. Pull elbows toward your hip pockets — think 'bend the bar' to fire lats, not just arms.",
+       wait:"Lat pulldown machine at wide grip setting."},
+      {num:2,name:"Zottman curl (dumbbell)",tags:["biceps","forearms"],sets:"3 sets",reps:"10–11 reps",rest:"60s",dw:"35 lb each",floor:"top",
+       tip:"Supinate (palms up) on the way up, pronate (palms down) on the way down. You're training biceps AND brachioradialis in one exercise. Take 3–4s on the eccentric.",
+       wait:"Hammer curls with lighter dumbbells."},
+      {num:3,name:"Chest-stabilized mid row (machine)",tags:["mid back","rhomboids"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"100 lb",floor:"top",
+       tip:"Let shoulders protract fully at the start — this gives a complete stretch of the mid-back fibers. Full ROM doubles the effective work vs half-rep rows.",
+       wait:"Seated cable row with close-grip handle."},
+      {num:4,name:"Preacher curl machine",tags:["biceps"],sets:"3 sets",reps:"8–10 reps",rest:"60s",dw:"40 lb",floor:"top",
+       tip:"Upper arms stay glued to the pad — if they lift, front delts take over. This is the most honest bicep isolation exercise you can do.",
+       wait:"Incline dumbbell curl on a 60° bench."},
+      {num:5,name:"Back extension (machine)",tags:["lower back","glutes"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"120 lb",floor:"top",
+       tip:"Initiate with a glute squeeze, not a spine extension. This shifts load to the glutes and protects the lumbar. Hold 1s isometric at the top.",
+       wait:"Hyperextensions on a Roman chair."},
+      {num:6,name:"Reverse pec fly (machine)",tags:["rear delts","upper back"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"35 lb",floor:"top",
+       tip:"Lead with elbows, not hands. Imagine touching your elbows behind your back. Rear delts are chronically undertrained — treat them like any priority muscle.",
+       wait:"Face pulls on cable or band pull-aparts."},
+    ]},
+    {label:"Day 3",name:"Legs + Core",exercises:[
+      {num:1,name:"Leg press (machine)",tags:["quads","glutes"],sets:"4 sets",reps:"10–12 reps",rest:"90s",dw:"230 lb",floor:"bottom",
+       tip:"Don't lock out at the top — keeping tension on the quads throughout dramatically increases hypertrophic stimulus. Feet shoulder-width, mid-platform.",
+       wait:"Bodyweight jump squats or goblet squats with kettlebell."},
+      {num:2,name:"Roman chair leg raise",tags:["lower abs"],sets:"3 sets",reps:"12–15 reps",rest:"60s",dw:"bodyweight",floor:"bottom",
+       tip:"Tilt your pelvis posteriorly at the top — round your lower back slightly. This ensures the abs, not the hip flexors, finish every rep.",
+       wait:"Plank hold 60–90 seconds."},
+      {num:3,name:"Leg extension (machine)",tags:["quads"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"110 lb",floor:"bottom",
+       tip:"Squeeze and hold at the top for 2 seconds. Lower slowly — 3 counts down. Peak contraction + slow eccentric is the key quad hypertrophy combo.",
+       wait:"Wall sit to failure."},
+      {num:4,name:"Rotary torso (machine)",tags:["obliques","core"],sets:"3 sets",reps:"8–10 each side",rest:"60s",dw:"140 lb",floor:"bottom",
+       tip:"Pause 1s at maximum rotation. Control the return — obliques work hardest during the eccentric. Never use momentum or it removes them from the movement.",
+       wait:"Standing oblique crunch holding a kettlebell."},
+      {num:5,name:"Prone leg curl (machine)",tags:["hamstrings"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"95 lb",floor:"bottom",
+       tip:"Toes slightly inward to bias the outer hamstring (biceps femoris). Take 3–4 seconds lowering the weight — the eccentric is where hamstrings grow.",
+       wait:"Nordic curls with feet hooked under a bench."},
+      {num:6,name:"Calf press (machine)",tags:["calves"],sets:"3 sets",reps:"12–15 reps",rest:"60s",dw:"180 lb",floor:"bottom",
+       tip:"A deep stretch at the bottom of every rep is the single most important factor for calf hypertrophy. Hold the bottom for 1s. Half-reps don't work.",
+       wait:"Single-leg calf raises on a step edge."},
+    ]},
+    {label:"Day 4",name:"Push B",exercises:[
+      {num:1,name:"Bench press (barbell)",tags:["chest","triceps"],sets:"4 sets",reps:"8–10 reps",rest:"90s",dw:"110 lb",floor:"bottom",
+       tip:"Higher reps than Day 1 to train different fiber types. Squeeze the bar like you're trying to bend it — fires triceps as stabilizers and protects the shoulder.",
+       wait:"Close-grip bench press or push-up with a weight plate on back."},
+      {num:2,name:"Arnold press (dumbbell)",tags:["shoulders"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"30 lb each",floor:"top",
+       tip:"Start palms facing you at chin height. The rotation during the press recruits all 3 delt heads. Standard presses only hit 2 — Arnold press hits all 3.",
+       wait:"Dumbbell lateral raises or seated front raises."},
+      {num:3,name:"Pec deck (machine)",tags:["chest"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"95 lb",floor:"top",
+       tip:"Soft grip — a hard grip recruits forearms, not chest. Pec deck maintains constant tension through the full arc where dumbbells go slack at the top.",
+       wait:"Dumbbell chest flys on a flat bench."},
+      {num:4,name:"Tricep extension machine",tags:["triceps"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"85 lb",floor:"top",
+       tip:"Slow 3-second eccentric. Triceps = 2/3 of upper arm mass. Time under tension here directly drives the arm size you're after.",
+       wait:"Overhead dumbbell extension or cable pushdown."},
+      {num:5,name:"Seated rear delt fly (dumbbell)",tags:["rear delts"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"25 lb each",floor:"top",
+       tip:"Chest resting on knee, elbow slightly bent. Think 'arc not pull.' Stop when your arm is parallel to the floor — going higher activates traps instead.",
+       wait:"Face pulls on cable or reverse pec deck."},
+      {num:6,name:"Skull crushers (EZ bar)",tags:["triceps"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"40 lb",floor:"top",
+       tip:"Try a slightly closer grip than Day 1 — shifts load to the medial head, building the 'horseshoe' shape visible on the side of your arm when hanging relaxed.",
+       wait:"Dips between two benches or overhead cable extension."},
+    ]},
+    {label:"Day 5",name:"Pull B",exercises:[
+      {num:1,name:"Wide grip lat pulldown (machine)",tags:["lats"],sets:"3 sets",reps:"10 reps",rest:"90s",dw:"100 lb",floor:"top",
+       tip:"Lean back 15°. Let the bar pull you into a full overhead stretch at the top. This full ROM lat stretch drives width — don't shortchange it.",
+       wait:"Straight-arm lat pulldown on the same cable stack."},
+      {num:2,name:"Seated incline dumbbell curl",tags:["biceps"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"25 lb each",floor:"top",
+       tip:"Set bench to 60°. Arms hang fully behind torso — this is a dead stretch on the bicep at the bottom. Stretched-position loading is the #1 stimulus for bicep hypertrophy.",
+       wait:"Cable curl or concentration curl."},
+      {num:3,name:"Alternating mid row (machine)",tags:["mid back"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"80 lb",floor:"top",
+       tip:"Pause with the non-working arm extended — keeps each side under full load. Unilateral work fixes left-right imbalances and improves visual symmetry.",
+       wait:"Single-arm dumbbell row on a flat bench."},
+      {num:4,name:"Cross-body hammer curl",tags:["biceps","brachialis"],sets:"3 sets",reps:"11–12 each side",rest:"60s",dw:"30 lb each",floor:"top",
+       tip:"Cross toward the opposite shoulder. This targets the brachialis — the muscle under the bicep that physically pushes it higher and makes arms look thicker from all angles.",
+       wait:"Reverse curl with EZ bar."},
+      {num:5,name:"Back extension (machine)",tags:["lower back","glutes"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"110 lb",floor:"top",
+       tip:"Add a 1-second isometric hold at the top every rep. This trains the erectors in their shortened position — important for complete strength through the full range.",
+       wait:"Good mornings with light barbell or bird-dog on mat."},
+      {num:6,name:"Pronated reverse curl (barbell)",tags:["forearms","brachioradialis"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"35 lb",floor:"top",
+       tip:"Elbows pinned at sides. Overhand grip stretches the brachioradialis more than any other curl. Forearm size directly impacts how much you can lift on every pull exercise.",
+       wait:"Wrist curls on a bench or farmer's carry with dumbbells."},
+    ]},
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SPLIT 2 — UPPER / LOWER
+// ═══════════════════════════════════════════════════
+{
+  name:"Upper / Lower",
+  desc:"5 days: Upper A · Lower A · Upper B · Lower B · Core+Arms. Each muscle hit 2× per week. Best science-backed structure for natural lifters — balanced stimulus and recovery.",
+  days:[
+    {label:"Day 1",name:"Upper A — Strength",exercises:[
+      {num:1,name:"Bench press (barbell)",tags:["chest","triceps"],sets:"5 sets",reps:"5–6 reps",rest:"2–3 min",dw:"105 lb",floor:"bottom",
+       tip:"Strength day — heavier weight and lower reps build the neural base that lets you move more weight on Upper B, driving total hypertrophic volume.",
+       wait:"Close-grip bench or push-ups."},
+      {num:2,name:"Wide grip lat pulldown (machine)",tags:["lats"],sets:"3 sets",reps:"8–10 reps",rest:"90s",dw:"100 lb",floor:"top",
+       tip:"Start every rep from a dead hang with arms fully extended. The full lat stretch at the top is where lat fibers are most recruited — never cut this short.",
+       wait:"Straight-arm cable pulldown on same stack."},
+      {num:3,name:"Shoulder press machine",tags:["shoulders"],sets:"3 sets",reps:"8–10 reps",rest:"90s",dw:"70 lb",floor:"top",
+       tip:"Machine on strength days — push harder without worrying about stabilizers. Focus 100% of effort on the target muscle.",
+       wait:"Seated dumbbell press or Arnold press."},
+      {num:4,name:"Chest-stabilized mid row (machine)",tags:["mid back","rhomboids"],sets:"3 sets",reps:"8 reps",rest:"90s",dw:"80 lb",floor:"top",
+       tip:"Full protraction at the start, full retraction at the peak. Complete range of motion doubles the effective muscle work versus half-ROM rows.",
+       wait:"Seated cable row."},
+      {num:5,name:"Incline dumbbell press",tags:["upper chest"],sets:"3 sets",reps:"8 reps",rest:"90s",dw:"50 lb each",floor:"top",
+       tip:"After heavy flat bench your chest is pre-fatigued — forces harder recruitment on incline. Lower DBs past your chest level for a deep stretch every rep.",
+       wait:"Incline push-ups on a bench."},
+      {num:6,name:"Tricep press machine",tags:["triceps"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"135 lb",floor:"top",
+       tip:"After all the heavy pressing, triceps are primed. Elbows forward to bias the long head — the largest tricep head and the one responsible for that full arm look.",
+       wait:"Skull crushers with EZ bar."},
+    ]},
+    {label:"Day 2",name:"Lower A",exercises:[
+      {num:1,name:"Leg press (heavy)",tags:["quads","glutes"],sets:"4 sets",reps:"8–10 reps",rest:"2 min",dw:"230 lb",floor:"bottom",
+       tip:"Strength-focused lower day. Feet slightly higher and wider to involve more glute — lets you handle more total weight and protects your knees.",
+       wait:"Goblet squat with kettlebell."},
+      {num:2,name:"Rotary torso (machine)",tags:["obliques","core"],sets:"3 sets",reps:"8–10 each side",rest:"60s",dw:"140 lb",floor:"bottom",
+       tip:"2s contraction, 2s return. Never momentum — momentum removes the obliques from the movement. Strong obliques flatten the lower belly long term.",
+       wait:"Standing oblique crunch with kettlebell."},
+      {num:3,name:"Leg extension (machine)",tags:["quads"],sets:"3 sets",reps:"12–15 reps",rest:"60s",dw:"110 lb",floor:"bottom",
+       tip:"Recent research confirms single-joint work adds meaningful quad volume that compound lifts miss. Drop set on last set: drop 30% and go to failure.",
+       wait:"Step-ups on a nearby box."},
+      {num:4,name:"Roman chair leg raise",tags:["lower abs"],sets:"3 sets",reps:"12–15 reps",rest:"60s",dw:"bodyweight",floor:"bottom",
+       tip:"Posterior pelvic tilt at the top — round lower back slightly. The abs, not hip flexors, should finish every rep. Add ankle weights once 15 reps is easy.",
+       wait:"Hanging knee raise or plank hold."},
+      {num:5,name:"Prone leg curl (machine)",tags:["hamstrings"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"95 lb",floor:"bottom",
+       tip:"Prone hip extension fully stretches the hamstring — mechanically superior for hypertrophy compared to the seated version where stretch is only partial.",
+       wait:"Nordic curls with feet under a bench."},
+      {num:6,name:"Calf press (machine)",tags:["calves"],sets:"4 sets",reps:"12–15 reps",rest:"60s",dw:"180 lb",floor:"bottom",
+       tip:"Calves are slow-twitch dominant — they need higher volume. 4 sets with a full 2-second deep stretch at the bottom every single rep. Don't bounce.",
+       wait:"Single-leg calf raises on a step edge."},
+    ]},
+    {label:"Day 3",name:"Upper B — Hypertrophy",exercises:[
+      {num:1,name:"Wide grip pull-ups (weighted)",tags:["lats"],sets:"4 sets",reps:"8–10 reps",rest:"90s",dw:"+35 lb",floor:"top",
+       tip:"Higher volume than Day 1. Vary grip width slightly between sets — narrower on later sets maintains volume when fatigued without losing form.",
+       wait:"Assisted pull-up machine or lat pulldown."},
+      {num:2,name:"Pec deck (machine)",tags:["chest"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"95 lb",floor:"top",
+       tip:"Pec deck maintains constant tension through the entire arc where dumbbells go slack. Squeeze 2s at peak contraction every rep.",
+       wait:"Cable fly or dumbbell chest fly."},
+      {num:3,name:"Reverse pec fly (machine)",tags:["rear delts"],sets:"3 sets",reps:"12–15 reps",rest:"60s",dw:"35 lb",floor:"top",
+       tip:"Rear delts create the 3D 'capped' shoulder look from behind. Lead with elbows slightly bent, arc outward, thumbs slightly down. They grow fast once prioritized.",
+       wait:"Band pull-aparts or face pulls on cable."},
+      {num:4,name:"Cable pec fly",tags:["chest"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"60 lb",floor:"top",
+       tip:"Cross your hands at peak contraction — this extra adduction recruits inner chest fibers that stopping at center position misses entirely.",
+       wait:"Resistance band fly."},
+      {num:5,name:"Preacher curl machine",tags:["biceps"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"40 lb",floor:"top",
+       tip:"Upper arms on the pad — no exceptions. On the last rep of each set, hold the midpoint for 5 seconds. Isometric here boosts time under tension with no extra load.",
+       wait:"Incline dumbbell curl or cable curl."},
+      {num:6,name:"Back extension (machine)",tags:["lower back","glutes"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"120 lb",floor:"top",
+       tip:"Cross arms over chest and actively squeeze glutes at the top. This trains the glute-ham tie-in — the separation line between glutes and hamstrings.",
+       wait:"Good mornings with light barbell."},
+    ]},
+    {label:"Day 4",name:"Lower B — Hypertrophy",exercises:[
+      {num:1,name:"Leg press (volume)",tags:["quads","glutes"],sets:"4 sets",reps:"12–15 reps",rest:"90s",dw:"200 lb",floor:"bottom",
+       tip:"Same machine, different stimulus. Higher reps create metabolic stress and cell swelling — a secondary hypertrophy pathway that heavy low-rep sets completely miss.",
+       wait:"Goblet squats with kettlebell."},
+      {num:2,name:"Calf press (machine)",tags:["calves"],sets:"3 sets",reps:"20 reps",rest:"45s",dw:"160 lb",floor:"bottom",
+       tip:"Lighter weight, more reps, 2s stretch at the bottom. The soleus responds to higher rep ranges and builds the wide base that makes calves look thick from all angles.",
+       wait:"Single-leg calf raises."},
+      {num:3,name:"Leg extension (machine)",tags:["quads"],sets:"4 sets",reps:"15 reps",rest:"60s",dw:"110 lb",floor:"bottom",
+       tip:"Drop set on the last set — drop 30% and go to failure immediately. Massive metabolic stress technique highly effective for quad hypertrophy.",
+       wait:"Box step-ups or jump squats."},
+      {num:4,name:"Roman chair leg raise",tags:["lower abs"],sets:"3 sets",reps:"15–20 reps",rest:"60s",dw:"bodyweight",floor:"bottom",
+       tip:"Strong lower abs through posterior pelvic tilt improve posture — which alone makes your stomach look flatter. Combined with HIIT, this is the belly fat formula.",
+       wait:"Hanging knee raise or plank."},
+      {num:5,name:"Prone leg curl (machine)",tags:["hamstrings"],sets:"4 sets",reps:"12–15 reps",rest:"60s",dw:"80 lb",floor:"bottom",
+       tip:"Flex your foot slightly at peak contraction — creates a harder squeeze. Deep bottom stretch + flexed top = the full hypertrophy range for hamstrings.",
+       wait:"Nordic curls."},
+      {num:6,name:"Plank",tags:["core"],sets:"3 sets",reps:"90 seconds",rest:"45s",dw:"bodyweight",floor:"bottom",
+       tip:"Add a slight posterior pelvic tuck — squeeze glutes, tuck pelvis under. This activates the TVA (transverse abdominis), the deep corset muscle that flattens the stomach.",
+       wait:"Dead bug exercise on a mat."},
+    ]},
+    {label:"Day 5",name:"Core + Arms",exercises:[
+      {num:1,name:"Close-grip pull-ups (weighted)",tags:["lats","biceps"],sets:"3 sets",reps:"8–10 reps",rest:"90s",dw:"+40 lb",floor:"top",
+       tip:"Close grip shifts more load to the biceps vs wide grip. Full dead hang at the bottom every rep — no kipping allowed.",
+       wait:"Close-grip lat pulldown."},
+      {num:2,name:"Tricep extension machine",tags:["triceps"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"85 lb",floor:"top",
+       tip:"Triceps = 2/3 of upper arm. Slow 3-second eccentric. Push to failure on last set — the machine keeps joints safe when muscles are fatigued.",
+       wait:"Overhead dumbbell extension or cable pushdown."},
+      {num:3,name:"Seated incline dumbbell curl",tags:["biceps"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"25 lb each",floor:"top",
+       tip:"60° bench, arms hanging fully behind torso — dead stretch at the bottom every rep. Stretched-position loading is the top stimulus for bicep hypertrophy.",
+       wait:"Cable curl standing."},
+      {num:4,name:"Skull crushers (EZ bar)",tags:["triceps"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"40 lb",floor:"top",
+       tip:"Overhead position hits the long head harder than any pushdown. This is the largest, most visible tricep head when your arm hangs relaxed.",
+       wait:"Dips between benches or overhead cable extension."},
+      {num:5,name:"Cross-body hammer curl",tags:["brachialis"],sets:"3 sets",reps:"12 each side",rest:"60s",dw:"30 lb each",floor:"top",
+       tip:"Brachialis sits under the bicep — when developed it physically lifts the bicep higher. Build this and your arms look thicker even when completely relaxed.",
+       wait:"Reverse curl or neutral-grip curl."},
+      {num:6,name:"Cable crunch (kneeling)",tags:["abs","core"],sets:"3 sets",reps:"15–20 reps",rest:"60s",dw:"50 lb",floor:"top",
+       tip:"Rope at cable stack. Round your spine — crunch ribcage toward hips, not head toward knees. This is the difference between abs training and neck strain.",
+       wait:"Roman chair leg raise or plank."},
+    ]},
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SPLIT 3 — CHEST+TRI / BACK+BI / LEGS
+// ═══════════════════════════════════════════════════
+{
+  name:"Chest+Tri / Back+Bi / Legs",
+  desc:"5 days: Chest+Tri · Back+Bi · Legs · Chest+Tri · Back+Bi. Classic bodybuilding split, closest to your current routine. Each muscle group twice/week with upgraded exercise selection.",
+  days:[
+    {label:"Day 1",name:"Chest + Tri A",exercises:[
+      {num:1,name:"Bench press (barbell)",tags:["chest","triceps"],sets:"5 sets",reps:"5 reps",rest:"2–3 min",dw:"105 lb",floor:"bottom",
+       tip:"5×5 linear progression — add 5 lb each week you complete all sets. The most proven formula for building raw chest strength that supports all hypertrophy work.",
+       wait:"Close-grip push-ups or push-up with plate on back."},
+      {num:2,name:"Tricep press machine",tags:["triceps"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"135 lb",floor:"top",
+       tip:"After bench, chest is fatigued but triceps still have plenty left. Elbows forward throughout — flaring shifts tension to chest, not the tricep you're training.",
+       wait:"Overhead dumbbell extension or close-grip push-ups."},
+      {num:3,name:"Incline dumbbell press",tags:["upper chest"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"50 lb each",floor:"top",
+       tip:"30° incline. Stabilizers are pre-fatigued from bench — forces harder chest recruitment. Lower DBs past chest for a deep stretch every single rep.",
+       wait:"Incline push-ups on a bench."},
+      {num:4,name:"Skull crushers (EZ bar)",tags:["triceps"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"40 lb",floor:"top",
+       tip:"Elbows pointing at the ceiling throughout. The long head of the tricep is fully stretched — the most important head for overall tricep mass.",
+       wait:"Diamond push-ups or overhead cable extension."},
+      {num:5,name:"Pec deck (machine)",tags:["chest"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"95 lb",floor:"top",
+       tip:"Soft grip — a hard grip recruits forearms, not chest. 2s squeeze at peak contraction every rep. Constant tension the whole arc.",
+       wait:"Cable fly or dumbbell chest fly."},
+      {num:6,name:"Tricep extension machine",tags:["triceps"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"85 lb",floor:"top",
+       tip:"Finisher — push to failure safely. Slow 3-second eccentric. Triceps are fully pumped at this point — the machine keeps joints safe while you push through.",
+       wait:"Overhead dumbbell extension or cable pushdown."},
+    ]},
+    {label:"Day 2",name:"Back + Bi A",exercises:[
+      {num:1,name:"Wide grip pull-ups (weighted)",tags:["lats"],sets:"3 sets",reps:"10 reps",rest:"90s",dw:"+35 lb",floor:"top",
+       tip:"The single best back builder. Add weight incrementally — even 5 lb per month, compounded over a year, creates dramatically different back development.",
+       wait:"Lat pulldown machine nearby."},
+      {num:2,name:"Zottman curl (dumbbell)",tags:["biceps","forearms"],sets:"3 sets",reps:"10–11 reps",rest:"60s",dw:"35 lb each",floor:"top",
+       tip:"After pull-ups, biceps are already pumped — Zottmans on a pump creates extreme metabolic stress. Supinate up, pronate down, 3–4s eccentric.",
+       wait:"Hammer curls with lighter dumbbells."},
+      {num:3,name:"Chest-stabilized mid row (machine)",tags:["mid back","rhomboids"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"100 lb",floor:"top",
+       tip:"Chest pad removes lower back strain so you can go heavier and focus entirely on mid-back. Full shoulder protraction at the start for a complete stretch.",
+       wait:"Seated cable row."},
+      {num:4,name:"Preacher curl machine",tags:["biceps"],sets:"3 sets",reps:"8–10 reps",rest:"60s",dw:"40 lb",floor:"top",
+       tip:"Most honest bicep isolation — shoulder completely removed. Upper arms stay on the pad the whole set. Control the full lowering every rep.",
+       wait:"Incline dumbbell curl or cable curl."},
+      {num:5,name:"Back extension (machine)",tags:["lower back","glutes"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"120 lb",floor:"top",
+       tip:"Squeeze glutes to initiate. A strong lower back is the foundation that makes every other lift heavier and safer. Hold 1s isometric at the top.",
+       wait:"Good mornings with light barbell."},
+      {num:6,name:"Alternating mid row (machine)",tags:["mid back"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"80 lb",floor:"top",
+       tip:"Pause with the non-working arm extended. Unilateral stimulus fixes left-right imbalances and creates better visual back symmetry over time.",
+       wait:"Single-arm dumbbell row on flat bench."},
+    ]},
+    {label:"Day 3",name:"Legs + Abs",exercises:[
+      {num:1,name:"Leg press (machine)",tags:["quads","glutes"],sets:"4 sets",reps:"10 reps",rest:"90s",dw:"230 lb",floor:"bottom",
+       tip:"Vary foot position between sets: narrow = outer quads, wide = inner quads + glutes. This simple trick hits more fibers across the 4 sets.",
+       wait:"Goblet squats with kettlebell."},
+      {num:2,name:"Roman chair leg raise",tags:["lower abs"],sets:"3 sets",reps:"12–15 reps",rest:"60s",dw:"bodyweight",floor:"bottom",
+       tip:"Posterior pelvic tilt at the top. The abs, not hip flexors, must finish the rep. This is the difference between training abs vs training hip flexors.",
+       wait:"Plank 60–90 seconds."},
+      {num:3,name:"Leg extension (machine)",tags:["quads"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"110 lb",floor:"bottom",
+       tip:"Single-leg on the last set — forces each quad to handle full weight, more tension per side than bilateral extension.",
+       wait:"Wall sit to failure."},
+      {num:4,name:"Rotary torso (machine)",tags:["obliques","core"],sets:"3 sets",reps:"8–10 each side",rest:"60s",dw:"140 lb",floor:"bottom",
+       tip:"Oblique work combined with HIIT cardio is your best tool for lower belly. 2s contraction, 2s return. Never use momentum.",
+       wait:"Kettlebell side bend or standing oblique crunch."},
+      {num:5,name:"Prone leg curl (machine)",tags:["hamstrings"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"95 lb",floor:"bottom",
+       tip:"The lower-back-of-thigh line separating hamstrings from glutes is built here. Toes slightly inward, 3-second eccentric. This replaces the removed RDL volume.",
+       wait:"Nordic curls."},
+      {num:6,name:"Calf press (machine)",tags:["calves"],sets:"4 sets",reps:"15 reps",rest:"60s",dw:"180 lb",floor:"bottom",
+       tip:"Deep stretch at the bottom, hold 1s. The stretch is the stimulus — half-reps at any weight produce minimal calf growth.",
+       wait:"Standing calf raises on a step edge."},
+    ]},
+    {label:"Day 4",name:"Chest + Tri B",exercises:[
+      {num:1,name:"Chest press machine",tags:["chest"],sets:"4 sets",reps:"10–12 reps",rest:"90s",dw:"110 lb",floor:"top",
+       tip:"Machine allows training closer to true failure safely. Drop set on the last set — drop 20% and go to failure immediately. This extended set technique drives serious hypertrophy.",
+       wait:"Push-ups or dumbbell press."},
+      {num:2,name:"Arnold press (dumbbell)",tags:["shoulders"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"30 lb each",floor:"top",
+       tip:"Rotation from palms-in to palms-out recruits all 3 delt heads. Standard shoulder presses only hit 2. Best single shoulder exercise for complete development.",
+       wait:"Dumbbell lateral raises or seated front raises."},
+      {num:3,name:"Cable pec fly",tags:["chest"],sets:"3 sets",reps:"12–15 reps",rest:"60s",dw:"60 lb",floor:"top",
+       tip:"Cross your hands at peak contraction — this extra adduction recruits inner chest fibers that stopping at center position misses.",
+       wait:"Resistance band fly."},
+      {num:4,name:"Skull crushers (EZ bar)",tags:["triceps"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"40 lb",floor:"top",
+       tip:"Second tricep day — slightly closer grip than Day 1. Shifts load to the medial head, building the 'horseshoe' shape visible on the side of your arm.",
+       wait:"Overhead dumbbell extension or dips between benches."},
+      {num:5,name:"Seated rear delt fly (dumbbell)",tags:["rear delts"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"25 lb each",floor:"top",
+       tip:"Chest resting on knee. 'Paint the wall behind you' with your elbow — this cue keeps the arc correct and targets the rear delt, not the traps.",
+       wait:"Face pulls on cable or reverse pec deck."},
+      {num:6,name:"Tricep press machine",tags:["triceps"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"135 lb",floor:"top",
+       tip:"Finisher on second tricep day. Push to true failure. The pump at this point signals maximum metabolic stress in the tricep — exactly what you want for growth.",
+       wait:"Close-grip push-ups or cable pushdown."},
+    ]},
+    {label:"Day 5",name:"Back + Bi B",exercises:[
+      {num:1,name:"Wide grip lat pulldown (machine)",tags:["lats"],sets:"4 sets",reps:"10 reps",rest:"90s",dw:"100 lb",floor:"top",
+       tip:"Add a set vs Day 2. Vary grip — supinated (palms toward you) for more bicep recruitment, pronated (palms away) for more lat isolation.",
+       wait:"Straight-arm cable pulldown."},
+      {num:2,name:"Seated incline dumbbell curl",tags:["biceps"],sets:"3 sets",reps:"10–12 reps",rest:"60s",dw:"25 lb each",floor:"top",
+       tip:"60° bench, arms hanging behind torso — dead stretch at the bottom every rep. Close your eyes and feel the bicep doing all the work. Internal focus increases activation 20%.",
+       wait:"Cable curl or concentration curl."},
+      {num:3,name:"Back extension (machine)",tags:["lower back","glutes"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"110 lb",floor:"top",
+       tip:"1-second isometric at the top every rep. Slightly lighter than Day 2 for more reps. Isometric trains erectors at their shortest position — important for complete strength.",
+       wait:"Good mornings or bird-dog on mat."},
+      {num:4,name:"Cross-body hammer curl",tags:["brachialis"],sets:"3 sets",reps:"12 each side",rest:"60s",dw:"30 lb each",floor:"top",
+       tip:"Brachialis is your key to arm peak. It sits under the bicep and physically pushes it higher when developed. Regular curls don't specifically target this — this does.",
+       wait:"Neutral-grip curl or reverse curl."},
+      {num:5,name:"Alternating mid row (machine)",tags:["mid back"],sets:"3 sets",reps:"10 reps",rest:"60s",dw:"80 lb",floor:"top",
+       tip:"Mind-muscle connection on second back day — visualize the lat and mid-back squeezing as you row. Internal focus is most valuable when muscles know the movement.",
+       wait:"Resistance band row or dumbbell row."},
+      {num:6,name:"Pronated reverse curl (barbell)",tags:["forearms","brachioradialis"],sets:"3 sets",reps:"12 reps",rest:"60s",dw:"35 lb",floor:"top",
+       tip:"End every back+bi session with this. Grip strength is the limiting factor on every pulling exercise. Bigger forearms also add visible arm size even through a sleeve.",
+       wait:"Wrist curls on a bench or farmer's carry."},
+    ]},
+  ]
+}
+];
+
+// ─── WEIGHT STORAGE ──────────────────────────────────────────────────────────
+function wKey(si,di,en){return'wt_s'+si+'_d'+di+'_e'+en;}
+function saveW(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function loadW(k,fb){try{return localStorage.getItem(k)||fb;}catch(e){return fb;}}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function showSplit(idx){
+  document.querySelectorAll('.split-view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('split-'+idx).classList.add('active');
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+}
+function showDay(si,di){
+  document.querySelectorAll('#split-'+si+' .day-pill').forEach((p,i)=>p.classList.toggle('active',i===di));
+  document.querySelectorAll('#split-'+si+' .day-view').forEach((v,i)=>v.classList.toggle('active',i===di));
+}
+function toggleExercise(id){
+  const d=document.getElementById(id+'-detail');
+  const c=document.getElementById(id+'-chev');
+  const o=d.classList.contains('open');
+  d.classList.toggle('open',!o);c.classList.toggle('open',!o);
+}
+function onWeightChange(el,k){
+  saveW(k,el.value);
+  const s=el.parentElement.querySelector('.weight-saved');
+  s.classList.add('show');clearTimeout(el._t);
+  el._t=setTimeout(()=>s.classList.remove('show'),1400);
+}
+
+function buildSplit(split,si){
+  const cont=document.getElementById('split-'+si);
+  let html=`
+    <div class="split-header"><h2>${split.name}</h2><p>${split.desc}</p></div>
+    <div class="week-grid">
+      ${split.days.map((d,i)=>`
+        <div class="day-pill ${i===0?'active':''}" onclick="showDay(${si},${i})">
+          <div class="day-label">${d.label}</div>
+          <div class="day-name">${d.name}</div>
+        </div>`).join('')}
+    </div>`;
+
+  split.days.forEach((day,di)=>{
+    const floors={};
+    day.exercises.forEach(ex=>{const f=ex.floor||'top';if(!floors[f])floors[f]=[];floors[f].push(ex);});
+
+    html+=`<div class="day-view ${di===0?'active':''}" id="split${si}-day${di}">`;
+    html+=`
+      <div class="floor-section">
+        <div class="floor-badge warmup">Warm-up</div>
+        <div class="cardio-card">
+          <div style="font-size:18px">&#9654;</div>
+          <div><div class="c-title">Light cardio — 5 min</div><div class="c-sub">RPE 4–5 &middot; treadmill, bike or elliptical</div></div>
+        </div>
+        <div class="cardio-card">
+          <div style="font-size:18px">&#9654;</div>
+          <div><div class="c-title">HIIT cardio — 15 min</div><div class="c-sub">RPE 6–7 &middot; 30s on / 30s off &middot; best fat-burning protocol that preserves muscle</div></div>
+        </div>
+      </div>`;
+
+    ['bottom','top'].forEach(fk=>{
+      const exList=floors[fk];
+      if(!exList||!exList.length)return;
+      const label=fk==='bottom'
+        ?'&#x1F3CB; Bottom floor — 1 bench &middot; DBs up to 30 lb &middot; kettlebells'
+        :'&#x2B06; Top floor — 5 benches &middot; full DB rack &middot; all machines';
+      html+=`<div class="floor-section"><div class="floor-badge ${fk}">${label}</div>`;
+      exList.forEach(ex=>{
+        const id=`s${si}d${di}e${ex.num}`;
+        const k=wKey(si,di,ex.num);
+        const sv=loadW(k,ex.dw);
+        html+=`
+          <div class="exercise-card">
+            <div class="exercise-header" onclick="toggleExercise('${id}')">
+              <div class="ex-left">
+                <div class="ex-num">${ex.num}</div>
+                <div>
+                  <div class="ex-name">${ex.name}</div>
+                  <div class="ex-tags">${ex.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+                </div>
+              </div>
+              <div class="ex-meta">
+                <span class="meta-pill sets">${ex.sets}</span>
+                <span class="meta-pill">${ex.reps}</span>
+                <span class="chevron" id="${id}-chev">&#9660;</span>
+              </div>
+            </div>
+            <div class="exercise-detail" id="${id}-detail">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <div class="detail-label">Your weight</div>
+                  <div class="weight-row">
+                    <input class="weight-input" type="text" value="${sv}"
+                      onclick="event.stopPropagation()"
+                      oninput="onWeightChange(this,'${k}')"
+                      placeholder="${ex.dw}"/>
+                    <span class="weight-saved">saved &#10003;</span>
+                  </div>
+                </div>
+                <div class="detail-box">
+                  <div class="detail-label">Rest period</div>
+                  <div class="detail-value">${ex.rest}</div>
+                </div>
+              </div>
+              <div class="tip-box">
+                <div class="tip-label">&#128313; Hypertrophy tip</div>
+                <div class="tip-text">${ex.tip}</div>
+              </div>
+              <div class="wait-box">
+                <div class="wait-label">&#9201; If machine is taken</div>
+                <div class="wait-text">${ex.wait}</div>
+              </div>
+            </div>
+          </div>`;
+      });
+      html+=`</div>`;
+    });
+    html+=`</div>`;
+  });
+  cont.innerHTML=html;
+}
+
+// ─── MODAL STATE ─────────────────────────────────────────────────────────────
+let _modalSi=0,_modalDi=0;
+
+function openAddModal(si,di){
+  _modalSi=si; _modalDi=di;
+  document.getElementById('modal-title').textContent=
+    'Add exercise — '+SPLITS[si].name+' / '+SPLITS[si].days[di].name;
+  ['f-name','f-sets','f-reps','f-weight','f-rest','f-tags','f-tip','f-wait'].forEach(function(id){
+    document.getElementById(id).value='';
+  });
+  document.getElementById('f-floor').value='top';
+  switchModalTab('new');
+  populateCopyFilters();
+  renderCopyList();
+  document.getElementById('modal-overlay').classList.add('open');
+  setTimeout(function(){document.getElementById('f-name').focus();},100);
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+function closeModalOnBg(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
+
+function switchModalTab(tab){
+  document.getElementById('panel-new').style.display=tab==='new'?'block':'none';
+  document.getElementById('panel-copy').style.display=tab==='copy'?'block':'none';
+  document.getElementById('tab-new').classList.toggle('active',tab==='new');
+  document.getElementById('tab-copy').classList.toggle('active',tab==='copy');
+}
+
+// ─── CUSTOM EXERCISE STORAGE ──────────────────────────────────────────────────
+function customKey(si,di){return'custom_s'+si+'_d'+di;}
+function loadCustom(si,di){
+  try{return JSON.parse(localStorage.getItem(customKey(si,di))||'[]');}catch(e){return[];}
+}
+function saveCustom(si,di,arr){
+  try{localStorage.setItem(customKey(si,di),JSON.stringify(arr));}catch(e){}
+}
+
+// ─── SAVE NEW EXERCISE ────────────────────────────────────────────────────────
+function saveNewExercise(){
+  var name=document.getElementById('f-name').value.trim();
+  if(!name){document.getElementById('f-name').focus();return;}
+  var ex={
+    custom:true,
+    name:name,
+    sets:document.getElementById('f-sets').value.trim()||'—',
+    reps:document.getElementById('f-reps').value.trim()||'—',
+    dw:document.getElementById('f-weight').value.trim()||'—',
+    rest:document.getElementById('f-rest').value.trim()||'—',
+    floor:document.getElementById('f-floor').value,
+    tags:document.getElementById('f-tags').value.split(',').map(function(t){return t.trim();}).filter(Boolean),
+    tip:document.getElementById('f-tip').value.trim()||'',
+    wait:document.getElementById('f-wait').value.trim()||''
+  };
+  appendCustomExercise(_modalSi,_modalDi,ex);
+  closeModal();
+}
+
+// ─── COPY FROM PLAN ───────────────────────────────────────────────────────────
+function populateCopyFilters(){
+  var ss=document.getElementById('copy-split');
+  ss.innerHTML='<option value="">All splits</option>';
+  SPLITS.forEach(function(s,i){
+    ss.innerHTML+='<option value="'+i+'">'+s.name+'</option>';
+  });
+  document.getElementById('copy-day').innerHTML='<option value="">All days</option>';
+}
+
+function renderCopyList(){
+  var si=document.getElementById('copy-split').value;
+  var di=document.getElementById('copy-day').value;
+  var ds=document.getElementById('copy-day');
+  if(si!==''){
+    var prev=ds.value;
+    ds.innerHTML='<option value="">All days</option>';
+    SPLITS[parseInt(si)].days.forEach(function(d,i){
+      ds.innerHTML+='<option value="'+i+'">'+d.label+': '+d.name+'</option>';
+    });
+    if(prev!=='')ds.value=prev;
+  } else {
+    ds.innerHTML='<option value="">All days</option>';
+    SPLITS.forEach(function(sp,spi){
+      sp.days.forEach(function(d,di2){
+        ds.innerHTML+='<option value="'+spi+'_'+di2+'">'+sp.name+' > '+d.label+': '+d.name+'</option>';
+      });
+    });
+  }
+
+  var list=document.getElementById('copy-list');
+  var items=[];
+  if(si!==''&&di!==''){
+    var spi=parseInt(si),dii=parseInt(di);
+    SPLITS[spi].days[dii].exercises.forEach(function(ex){items.push({ex:ex,spi:spi,dii:dii});});
+  } else if(si!==''){
+    var spi2=parseInt(si);
+    SPLITS[spi2].days.forEach(function(day,dii2){
+      day.exercises.forEach(function(ex){items.push({ex:ex,spi:spi2,dii:dii2});});
+    });
+  } else {
+    SPLITS.forEach(function(sp,spi3){
+      sp.days.forEach(function(day,dii3){
+        day.exercises.forEach(function(ex){items.push({ex:ex,spi:spi3,dii:dii3});});
+      });
+    });
+  }
+
+  var targetNames=new Set(
+    SPLITS[_modalSi].days[_modalDi].exercises.map(function(e){return e.name;}).concat(
+    loadCustom(_modalSi,_modalDi).map(function(e){return e.name;}))
+  );
+
+  if(items.length===0){
+    list.innerHTML='<p style="font-size:13px;color:var(--text3)">No exercises found.</p>';
+    return;
+  }
+  list.innerHTML=items.map(function(item){
+    var ex=item.ex,spi=item.spi,dii=item.dii;
+    var label=targetNames.has(ex.name)?'Add again':'Copy';
+    var safeName=ex.name.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    return '<div class="copy-ex-item">'
+      +'<div>'
+      +'<div class="cei-name">'+ex.name+'</div>'
+      +'<div class="cei-meta">'+SPLITS[spi].name+' &middot; '+SPLITS[spi].days[dii].label+' &middot; '+ex.sets+' &middot; '+ex.reps+'</div>'
+      +'</div>'
+      +'<button class="copy-btn" onclick="copyExercise('+spi+','+dii+',\''+safeName+'\')">'+label+'</button>'
+      +'</div>';
+  }).join('');
+}
+
+function copyExercise(fromSi,fromDi,exName){
+  var ex=SPLITS[fromSi].days[fromDi].exercises.find(function(e){return e.name===exName;});
+  if(!ex)return;
+  var copy=Object.assign({},ex,{custom:true});
+  appendCustomExercise(_modalSi,_modalDi,copy);
+  closeModal();
+}
+
+// ─── APPEND & RENDER CUSTOM EXERCISES ────────────────────────────────────────
+function appendCustomExercise(si,di,ex){
+  var arr=loadCustom(si,di);
+  ex.cid='c'+Date.now();
+  arr.push(ex);
+  saveCustom(si,di,arr);
+  renderCustomExercisesForDay(si,di);
+}
+
+function deleteCustomExercise(si,di,cid){
+  var arr=loadCustom(si,di).filter(function(e){return e.cid!==cid;});
+  saveCustom(si,di,arr);
+  renderCustomExercisesForDay(si,di);
+}
+
+function renderCustomExercisesForDay(si,di){
+  var container=document.getElementById('custom-section-s'+si+'d'+di);
+  if(!container)return;
+  var arr=loadCustom(si,di);
+  if(arr.length===0){container.innerHTML='';return;}
+  var html='<div class="floor-section"><div class="floor-badge" style="background:var(--accent-light);color:var(--accent-mid);border:0.5px solid var(--accent)">+ Added by you</div>';
+  arr.forEach(function(ex,idx){
+    var id='custom-s'+si+'d'+di+'-'+ex.cid;
+    var k='wt_custom_'+ex.cid;
+    var sv=loadW(k,ex.dw);
+    var safeDelete=ex.cid.replace(/'/g,"\\'");
+    html+='<div class="exercise-card" style="border-left:3px solid var(--accent)">'
+      +'<div class="exercise-header" onclick="toggleExercise(\''+id+'\')">'
+      +'<div class="ex-left">'
+      +'<div class="ex-num" style="background:var(--accent);color:white;">'+(idx+1)+'</div>'
+      +'<div>'
+      +'<div class="ex-name">'+ex.name+'</div>'
+      +'<div class="ex-tags">'+(ex.tags||[]).map(function(t){return'<span class="tag">'+t+'</span>';}).join('')+'</div>'
+      +'</div></div>'
+      +'<div class="ex-meta">'
+      +'<span class="meta-pill sets">'+ex.sets+'</span>'
+      +'<span class="meta-pill">'+ex.reps+'</span>'
+      +'<span class="chevron" id="'+id+'-chev">&#9660;</span>'
+      +'</div></div>'
+      +'<div class="exercise-detail" id="'+id+'-detail">'
+      +'<div class="detail-grid">'
+      +'<div class="detail-box"><div class="detail-label">Your weight</div>'
+      +'<div class="weight-row">'
+      +'<input class="weight-input" type="text" value="'+sv+'" onclick="event.stopPropagation()" oninput="onWeightChange(this,\''+k+'\')" placeholder="'+ex.dw+'"/>'
+      +'<span class="weight-saved">saved &#10003;</span>'
+      +'</div></div>'
+      +'<div class="detail-box"><div class="detail-label">Rest period</div><div class="detail-value">'+ex.rest+'</div></div>'
+      +'</div>'
+      +(ex.tip?'<div class="tip-box"><div class="tip-label">&#128313; Hypertrophy tip</div><div class="tip-text">'+ex.tip+'</div></div>':'')
+      +(ex.wait?'<div class="wait-box"><div class="wait-label">&#9201; If machine is taken</div><div class="wait-text">'+ex.wait+'</div></div>':'')
+      +'<button class="ex-delete-btn" onclick="event.stopPropagation();deleteCustomExercise('+si+','+di+',\''+safeDelete+'\')">Remove exercise</button>'
+      +'</div></div>';
+  });
+  html+='</div>';
+  container.innerHTML=html;
+}
+
+// ─── INIT: INJECT CUSTOM PLACEHOLDERS + ADD BUTTONS ──────────────────────────
+SPLITS.forEach(function(split,si){
+  buildSplit(split,si);
+  split.days.forEach(function(day,di){
+    var dayEl=document.getElementById('split'+si+'-day'+di);
+    if(!dayEl)return;
+    var customDiv=document.createElement('div');
+    customDiv.id='custom-section-s'+si+'d'+di;
+    dayEl.appendChild(customDiv);
+    var btn=document.createElement('button');
+    btn.className='add-ex-btn';
+    btn.innerHTML='<span class="plus">+</span> Add exercise to this day';
+    btn.onclick=(function(s,d){return function(){openAddModal(s,d);};})(si,di);
+    dayEl.appendChild(btn);
+    renderCustomExercisesForDay(si,di);
+  });
+});
+</script>
+
+<!-- Add Exercise Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">Add exercise</h3>
+      <button class="modal-close" onclick="closeModal()">&#215;</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-new" onclick="switchModalTab('new')">Write new</button>
+      <button class="modal-tab" id="tab-copy" onclick="switchModalTab('copy')">Copy from plan</button>
+    </div>
+    <div class="modal-body">
+      <div id="panel-new">
+        <div class="form-row">
+          <label class="form-label">Exercise name</label>
+          <input class="form-input" id="f-name" type="text" placeholder="e.g. Cable lateral raise"/>
+        </div>
+        <div class="form-grid2">
+          <div class="form-row">
+            <label class="form-label">Sets</label>
+            <input class="form-input" id="f-sets" type="text" placeholder="e.g. 3 sets"/>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Reps</label>
+            <input class="form-input" id="f-reps" type="text" placeholder="e.g. 12 reps"/>
+          </div>
+        </div>
+        <div class="form-grid2">
+          <div class="form-row">
+            <label class="form-label">Starting weight</label>
+            <input class="form-input" id="f-weight" type="text" placeholder="e.g. 25 lb"/>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Rest</label>
+            <input class="form-input" id="f-rest" type="text" placeholder="e.g. 60s"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Floor</label>
+          <select class="form-select" id="f-floor">
+            <option value="top">Top floor</option>
+            <option value="bottom">Bottom floor</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Muscle groups (comma separated)</label>
+          <input class="form-input" id="f-tags" type="text" placeholder="e.g. shoulders, traps"/>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Tip (optional)</label>
+          <input class="form-input" id="f-tip" type="text" placeholder="Form cue or hypertrophy note"/>
+        </div>
+        <div class="form-row">
+          <label class="form-label">If machine is taken (optional)</label>
+          <input class="form-input" id="f-wait" type="text" placeholder="Alternative exercise"/>
+        </div>
+        <button class="modal-save-btn" onclick="saveNewExercise()">Add to day</button>
+      </div>
+      <div id="panel-copy" style="display:none">
+        <div class="copy-filter-row">
+          <select class="copy-select" id="copy-split" onchange="renderCopyList()">
+            <option value="">All splits</option>
+          </select>
+          <select class="copy-select" id="copy-day" onchange="renderCopyList()">
+            <option value="">All days</option>
+          </select>
+        </div>
+        <div class="copy-ex-list" id="copy-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
